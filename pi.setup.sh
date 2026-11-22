@@ -1397,11 +1397,11 @@ setup_fail2ban () {
 
 trust_root_cert () {
   printf "   \e[34m•\e[0m Adding trusted root cert... "
-  if [ "$(openssl crl2pkcs7 -nocrl -certfile /etc/ssl/certs/ca-certificates.crt | openssl pkcs7 -print_certs -noout | grep -i "Gadhamoo Root CA" 2>/dev/null)" != "" ]; then
+  if [ "$(openssl crl2pkcs7 -nocrl -certfile /etc/ssl/certs/ca-certificates.crt | openssl pkcs7 -print_certs -noout | grep -i "Homelab Root CA" 2>/dev/null)" != "" ]; then
     print_already
   else
     mkdir /usr/local/share/ca-certificates/custom-ca && \
-      cp /mnt/$USB_DATA_DEVICE/docker/tls/rootCA.pem /usr/local/share/ca-certificates/custom-ca/rootCA.crt && \
+      cp /mnt/$USB_DATA_DEVICE/docker/tls/root_ca.pem /usr/local/share/ca-certificates/custom-ca/root_ca.crt && \
       update-ca-certificates >/dev/null 2>&1 &
     bg_pid=$!
     show_progress $bg_pid
