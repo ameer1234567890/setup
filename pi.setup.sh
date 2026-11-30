@@ -1425,10 +1425,10 @@ setup_timezone
 notify_on_startup
 setup_ssh_keyfile
 install_curl
-trust_root_cert
-configure_homelab_cache
 setup_cron
 mount_usb_drives
+trust_root_cert
+configure_homelab_cache
 relocate_apt_cache
 disable_password_login
 setup_passwordless_sudo
