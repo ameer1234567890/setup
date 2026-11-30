@@ -837,7 +837,7 @@ setup_usb_checker() {
   if [ "$(crontab -u pi -l | grep $usb_checker_script_location)" != "" ]; then
     print_already
   else
-    if [ "$(grep usb /etc/fstab)" ]; then
+    if [ "$(grep LABEL=usb /etc/fstab)" ]; then
       (crontab -u pi -l && echo "* * * * * $usb_checker_script_location") | crontab -u pi - &
       bg_pid=$!
       show_progress $bg_pid
