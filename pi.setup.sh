@@ -340,10 +340,10 @@ setup_cron() {
 mount_usb_drives() {
   for drive in $USB_DRIVES; do
     printf "   \e[34m•\e[0m Mounting USB drive: $drive... "
-    fs_type="$(blkid | grep $drive | head -1)"
+    fs_type="$(blkid | grep \"$drive\" | head -1)"
     fs_type="${fs_type#*TYPE=\"}"
     fs_type="${fs_type%%\"*}"
-    if [ "$(blkid | grep $drive)" = "" ]; then
+    if [ "$(blkid | grep \"$drive\")" = "" ]; then
       print_notexist
     elif [ "$(mount | grep /mnt/$drive)" != "" ] || [ "$(grep /mnt/$drive /etc/fstab)" != "" ]; then
       print_already
