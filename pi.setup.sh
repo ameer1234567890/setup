@@ -360,45 +360,9 @@ mount_usb_drives() {
     fi
   done
   for drive in $USB_DRIVES; do
-    printf "   \e[34m•\e[0m Setting up btrfs data scrubbing: $drive... "
-    fs_type="$(blkid | grep $drive | head -1)"
-    fs_type="${fs_type#*TYPE=\"}"
-    fs_type="${fs_type%%\"*}"
-    if [ "$(blkid | grep $drive)" = "" ]; then
-      print_notexist
-    elif [ "$fs_type" != "btrfs" ]; then
-      print_not_required
-    elif [ "$(crontab -u pi -l | grep 'sudo /mnt/'$drive'/scrub.sh')" != "" ]; then
-      print_already
-    else
-      (crontab -u pi -l && echo "0 0 * * * sudo /mnt/$drive/scrub.sh") | crontab -u pi - &
-      bg_pid=$!
-      show_progress $bg_pid
-      wait $bg_pid
-      assert_status
-    fi
-  done
-  for drive in $USB_DRIVES; do
-    printf "   \e[34m•\e[0m Setting up btrfs snapshots: $drive... "
-    fs_type="$(blkid | grep $drive | head -1)"
-    fs_type="${fs_type#*TYPE=\"}"
-    fs_type="${fs_type%%\"*}"
-    if [ "$fs_type" != "btrfs" ]; then
-      print_notexist
-    elif [ "$(crontab -u pi -l | grep 'sudo btrfs subvolume snapshot /mnt/'$drive' /mnt/'$drive'/.snapshots/@GMT')" != "" ]; then
-      print_already
-    else
-      (crontab -u pi -l && echo "30 0 * * * sudo btrfs subvolume snapshot /mnt/$drive /mnt/$drive/.snapshots/@GMT_\`date -u +\\%Y.\\%m.\\%d-\\%H.\\%M.\\%S\`") | crontab -u pi - &
-      bg_pid=$!
-      show_progress $bg_pid
-      wait $bg_pid
-      assert_status
-    fi
-  done
-  for drive in $USB_DRIVES; do
     printf "   \e[34m•\e[0m Setting up backup jobs: $drive... "
     script_file="${backup_script[$drive]}"
-    if [ "$(blkid | grep $drive)" = "" ]; then
+    if [ "$(blkid | grep \"$drive\")" = "" ]; then
       print_notexist
     elif [ "$(crontab -u pi -l | grep '/mnt/'$drive'/'$script_file)" != "" ]; then
       print_already
@@ -586,7 +550,6 @@ setup_rsync_daemon() {
 
 
 setup_samba_shares() {
-  SAMBA_VFS_MODULES_REQUIRED=false
   printf "   \e[34m•\e[0m Installing samba... "
   if [ "$(dpkg-query -W -f='${Status}' samba 2>/dev/null)" = "install ok installed" ]; then
     print_already
@@ -612,46 +575,19 @@ setup_samba_shares() {
     fs_type="$(blkid | grep $drive | head -1)"
     fs_type="${fs_type#*TYPE=\"}"
     fs_type="${fs_type%%\"*}"
-    if [ "$fs_type" = "btrfs" ]; then
-      SAMBA_VFS_MODULES_REQUIRED=true
-    fi
     if [ "$(blkid | grep $drive)" = "" ]; then
       print_notexist
     elif [ "$(grep /mnt/$drive /etc/samba/smb.conf)" != "" ]; then
       print_already
     else
-      if [ "$fs_type" = "btrfs" ]; then
-        echo -e "[$drive]\n    path = /mnt/$drive\n    read only = no\n    writable = yes\n    browsable = yes\n    guest ok = no\n    create mask = 0755\n    directory mask = 0777\n    force user = pi\n    force group = pi\n    vfs objects = shadow_copy2\n    shadow:format = @GMT_%Y.%m.%d-%H.%M.%S\n    shadow:sort = desc\n    shadow:snapdir = .snapshots\n" >> /etc/samba/smb.conf && \
-          systemctl restart smbd.service &
-        bg_pid=$!
-        show_progress $bg_pid
-        wait $bg_pid
-        assert_status
-      else
-        echo -e "[$drive]\n    path = /mnt/$drive\n    read only = no\n    writable = yes\n    browsable = yes\n    guest ok = no\n    create mask = 0755\n    directory mask = 0777\n    force user = pi\n    force group = pi" >> /etc/samba/smb.conf && \
-          systemctl restart smbd.service &
-        bg_pid=$!
-        show_progress $bg_pid
-        wait $bg_pid
-        assert_status
-      fi
-    fi
-  done
-  printf "   \e[34m•\e[0m Installing samba vfs modules... "
-  if [ $SAMBA_VFS_MODULES_REQUIRED = true ]; then
-    if [ "$(dpkg-query -W -f='${Status}' samba-vfs-modules 2>/dev/null)" = "install ok installed" ]; then
-      print_already
-    else
-      DEBIAN_FRONTEND=noninteractive apt-get install -yq samba-vfs-modules >/dev/null 2>&1 && \
+      echo -e "[$drive]\n    path = /mnt/$drive\n    read only = no\n    writable = yes\n    browsable = yes\n    guest ok = no\n    create mask = 0755\n    directory mask = 0777\n    force user = pi\n    force group = pi" >> /etc/samba/smb.conf && \
         systemctl restart smbd.service &
       bg_pid=$!
       show_progress $bg_pid
       wait $bg_pid
       assert_status
     fi
-  else
-    print_not_required
-  fi
+  done
 }
 
 
