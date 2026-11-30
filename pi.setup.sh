@@ -77,7 +77,7 @@ kill_tools() {
   done
 
   echo ""
-  exit 0
+  exit 130
 }
 
 
