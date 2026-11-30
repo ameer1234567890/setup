@@ -1399,7 +1399,6 @@ if [ "$HOSTNAME" = "peach.lan" ]; then
   printf "\n  \e[34m○\e[0m Running Peach Specific Setup:\n"
   increase_zram
   install_docker
-  install_keepalived
 fi
 
 if [ "$HOSTNAME" = "coconut.lan" ]; then
@@ -1423,6 +1422,7 @@ fi
 
 if [ "$HOSTNAME" = "avocado.lan" ]; then
   printf "\n  \e[34m○\e[0m Running Avocado Specific Setup:\n"
+  install_keepalived
   install_docker
   configure_fuse_for_docker
   disable_sleep_on_lid_close
