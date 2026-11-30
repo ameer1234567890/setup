@@ -169,7 +169,7 @@ show_progress() {
     if [ $progress_state -gt 8 ]; then
       progress_state=0
     fi
-    sleep 0.01
+    sleep 0.1
   done
 }
 
