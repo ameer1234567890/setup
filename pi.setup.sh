@@ -1038,7 +1038,7 @@ install_docker() {
     fi
   fi
   printf "   \e[34m•\e[0m Running apt update... "
-  if [ ! $repo_added ]; then
+  if [ "$repo_added" != true ]; then
     print_not_required
   else
     DEBIAN_FRONTEND=noninteractive apt-get update >/dev/null 2>&1 &
