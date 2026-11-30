@@ -821,7 +821,7 @@ setup_usb_checker() {
   if [ -f "$usb_checker_script_location" ]; then
     print_already
   else
-    if [ "$(grep usb /etc/fstab)" ]; then
+    if [ "$(grep LABEL=usb /etc/fstab)" ]; then
       echo "$usb_checker_script" > "$usb_checker_script_location" && \
         chown pi:pi "$usb_checker_script_location" && \
         chmod +x "$usb_checker_script_location" &
