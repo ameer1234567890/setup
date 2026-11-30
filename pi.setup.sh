@@ -207,7 +207,7 @@ setup_hostname() {
 
 setup_locale() {
   printf "   \e[34m•\e[0m Setting up locale... "
-  if [ $(localectl status | grep 'System Locale' | cut -d '=' -f 2) = $LOCALE ]; then
+  if [ "$(localectl status | grep 'System Locale' | cut -d '=' -f 2)" = "$LOCALE" ]; then
     print_already
   else
     localectl set-locale $LOCALE >/dev/null 2>&1 &&
@@ -225,7 +225,7 @@ setup_locale() {
 
 setup_timezone() {
   printf "   \e[34m•\e[0m Setting up timezone... "
-  if [ $(timedatectl show | grep Timezone | cut -d '=' -f 2) = $TIMEZONE ]; then
+  if [ "$(timedatectl show | grep Timezone | cut -d '=' -f 2)" = "$TIMEZONE" ]; then
     print_already
   else
     timedatectl set-timezone $TIMEZONE >/dev/null 2>&1 &
@@ -255,7 +255,7 @@ notify_on_startup() {
 
 setup_overclock() {
   printf "   \e[34m•\e[0m Setting up overclock... "
-  if [ $(raspi-config nonint get_config_var arm_freq /boot/firmware/config.txt) = $ARM_FREQUENCY ]; then
+  if [ "$(raspi-config nonint get_config_var arm_freq /boot/firmware/config.txt)" = "$ARM_FREQUENCY" ]; then
     print_already
   else
     raspi-config nonint do_overclock $OVERCLOCK >/dev/null 2>&1 &
