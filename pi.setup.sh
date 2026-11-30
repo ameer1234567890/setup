@@ -961,7 +961,7 @@ install_docker() {
   if [ -f /etc/apt/keyrings/docker.gpg ]; then
     print_already
   else
-    if [ $(cat /etc/os-release | grep Ubuntu) ]; then
+    if [ "$(cat /etc/os-release | grep Ubuntu 2> /dev/null)" ]; then
       distro="ubuntu"
     else
       distro="debian"
