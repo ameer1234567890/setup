@@ -999,7 +999,7 @@ install_docker() {
     assert_status
   fi
   printf "   \e[34m•\e[0m Assigning current user to docker group... "
-  if [ "$(grep 'docker:.*:pi' /etc/group 2>/dev/null)" != "" ]; then
+  if [ "$(grep 'docker:.*:pi$' /etc/group 2>/dev/null)" != "" ]; then
     print_already
   else
     /usr/sbin/usermod -aG docker pi >/dev/null 2>&1 &
