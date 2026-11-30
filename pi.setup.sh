@@ -263,7 +263,9 @@ setup_overclock() {
     show_progress $bg_pid
     wait $bg_pid
     assert_status
-    REBOOT_REQUIRED=true
+    if [ $? = 0 ]; then
+      REBOOT_REQUIRED=true
+    fi
   fi
 }
 
@@ -943,7 +945,9 @@ setup_overlayfs() {
       show_progress $bg_pid
       wait $bg_pid
       assert_status
-      REBOOT_REQUIRED=true
+      if [ $? = 0 ]; then
+        REBOOT_REQUIRED=true
+      fi
     fi
   else
     printf "   \e[34m•\e[0m Setting up overlayfs... "
@@ -1003,7 +1007,9 @@ install_docker() {
     show_progress $bg_pid
     wait $bg_pid
     assert_status
-    REBOOT_REQUIRED=true
+    if [ $? = 0 ]; then
+      REBOOT_REQUIRED=true
+    fi
   fi
   printf "   \e[34m•\e[0m Creating symlinks to external storage... "
   if [ -L /var/lib/docker ]; then
