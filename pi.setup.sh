@@ -307,7 +307,7 @@ configure_homelab_cache() {
   fi
   printf "   \e[34m•\e[0m Configuring homelab-cache ... "
   if [ $proxy_available = true ]; then
-    if [ -f /etc/apt/apt.conf.d/00proxy ]; then
+    if [ "$(cat /etc/hosts | grep registry-1.docker.io 2> /dev/null)" != "" ]; then
       print_already
     else
       echo -e "192.168.88.11 registry-1.docker.io ghcr.io quay.io gcr.io registry.k8s.io mcr.microsoft.com deb.debian.org security.debian.org archive.ubuntu.com security.ubuntu.com ports.ubuntu.com download.docker.com pkgs.tailscale.com archive.raspberrypi.com github.armbian.com netcup-02.armbian.com ftp.debian.org" >> /etc/hosts &
