@@ -18,6 +18,7 @@ backup_script=( \
   ["hdd1"]="backup.sh" \
   ["hdd2"]="backup.sh" \
   ["mmc1"]="backup.sh" \
+  ["cloud1"]="backup-cloud1.sh" \
 )
 
 declare -A backup_schedule
