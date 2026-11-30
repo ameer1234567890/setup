@@ -508,7 +508,7 @@ setup_google_backup() {
     print_already
   else
     DEBIAN_FRONTEND=noninteractive apt-get install -yq rclone >/dev/null 2>&1 && \
-      sudo -u pi mkdir -p /home/pi/.config/rclone
+      sudo -u pi mkdir -p /home/pi/.config/rclone && \
       cp /mnt/$USB_DATA_DEVICE/Ameer/rclone.conf /home/pi/.config/rclone/rclone.conf && \
       chown pi:pi /home/pi/.config/rclone/rclone.conf && \
       (crontab -u pi -l && echo -e "0 2 * * * /mnt/$USB_DATA_DEVICE/Ameer/backup-gdrive-ameer.sh\n4 2 * * * /mnt/$USB_DATA_DEVICE/Ameer/backup-gdriveshared-ameer.sh\n7 2 * * * /mnt/$USB_DATA_DEVICE/Aani/backup-gdrive-aani.sh\n10 2 * * * /mnt/$USB_DATA_DEVICE/Nimra/backup-gdrive-nimra.sh\n13 2 * * * /mnt/$USB_DATA_DEVICE/Ameer/backup-gphotos-ameer.sh\n16 2 * * * /mnt/$USB_DATA_DEVICE/Aani/backup-gphotos-aani.sh\n19 2 * * * /mnt/$USB_DATA_DEVICE/Nimra/backup-gphotos-nimra.sh") | crontab -u pi - &
