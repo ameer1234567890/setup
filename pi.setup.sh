@@ -543,7 +543,7 @@ setup_rsync_daemon() {
     assert_status
   fi
   printf "   \e[34m•\e[0m Starting rsync service... "
-  if [ "$(systemctl is-enabled rsync.service)" != "enabled" ]; then
+  if [ "$(systemctl is-active rsync.service)" = "active" ]; then
     print_already
   else
     systemctl start rsync.service &
