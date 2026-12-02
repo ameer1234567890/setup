@@ -275,11 +275,12 @@ setup_ssh_keyfile() {
   if [ "$(grep -F "$SSH_PUBLIC_KEY" /home/pi/.ssh/authorized_keys 2>/dev/null)" != "" ]; then
     print_already
   else
-    mkdir -p /home/pi/.ssh
-    chown pi:pi /home/pi/.ssh
-    touch /home/pi/.ssh/authorized_keys
-    chown pi:pi /home/pi/.ssh/authorized_keys
-    echo $SSH_PUBLIC_KEY >> /home/pi/.ssh/authorized_keys 2>/dev/null
+    mkdir -p /home/pi/.ssh && \
+      chown pi:pi /home/pi/.ssh && \
+      chmod 700 /home/pi/.ssh && \
+      echo $SSH_PUBLIC_KEY >> /home/pi/.ssh/authorized_keys 2>/dev/null && \
+      chown pi:pi /home/pi/.ssh/authorized_keys && \
+      chmod 600 /home/pi/.ssh/authorized_keys &
     assert_status
   fi
 }
