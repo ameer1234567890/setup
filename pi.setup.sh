@@ -674,7 +674,7 @@ setup_aria2() {
   if [ -f /etc/systemd/system/aria2.service ]; then
     print_already
   else
-    echo -e "[Unit]\nDescription=a lightweight multi-protocol & multi-source command-line download utility\nConditionPathExists=/mnt/$USB_DATA_DEVICE/.data/aria2/aria2.conf\nConditionFileIsExecutable=/usr/bin/aria2c\nAfter=network-online.target mnt-$USB_DATA_DEVICE.mount\nDocumentation=man:aria2c(1)\n\n[Service]\nType=forking\nUser=pi\nExecStart=/usr/bin/aria2c --conf-path=/mnt/$USB_DATA_DEVICE/.data/aria2/aria2.conf\nRestart=always\nRestartSec=1\n\n[Install]\nWantedBy=multi-user.target" > /lib/systemd/system/aria2.service && \
+    echo -e "[Unit]\nDescription=a lightweight multi-protocol & multi-source command-line download utility\nConditionPathExists=/mnt/$USB_DATA_DEVICE/.data/aria2/aria2.conf\nConditionFileIsExecutable=/usr/bin/aria2c\nAfter=network-online.target mnt-$USB_DATA_DEVICE.mount\nDocumentation=man:aria2c(1)\n\n[Service]\nType=forking\nUser=pi\nExecStart=/usr/bin/aria2c --conf-path=/mnt/$USB_DATA_DEVICE/.data/aria2/aria2.conf\nRestart=always\nRestartSec=1\n\n[Install]\nWantedBy=multi-user.target" > /etc/systemd/system/aria2.service && \
       chmod 600 /etc/systemd/system/aria2.service && \
       systemctl enable aria2.service >/dev/null 2>&1 && \
       systemctl start aria2.service >/dev/null 2>&1 &
