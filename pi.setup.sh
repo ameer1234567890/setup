@@ -533,7 +533,7 @@ setup_rsync_daemon() {
     fi
   done
   printf "   \e[34m•\e[0m Enabling rsync service... "
-  if [ "$(systemctl status rsync.service | grep disabled)" = "" ]; then
+  if [ "$(systemctl is-enabled rsync.service)" = "enabled" ]; then
     print_already
   else
     systemctl enable rsync.service >/dev/null 2>&1 &
@@ -543,7 +543,7 @@ setup_rsync_daemon() {
     assert_status
   fi
   printf "   \e[34m•\e[0m Starting rsync service... "
-  if [ "$(systemctl status rsync.service | grep running)" != "" ]; then
+  if [ "$(systemctl is-enabled rsync.service)" != "enabled" ]; then
     print_already
   else
     systemctl start rsync.service &
@@ -782,9 +782,9 @@ setup_aria2_webui() {
 
 disable_swap() {
   printf "   \e[34m•\e[0m Disabling swap... "
-  if [ -f /lib/systemd/system/dphys-swapfile.service ] && [ "$(systemctl status dphys-swapfile.service | grep 'disabled')" != "" ]; then
+  if [ -f /lib/systemd/system/dphys-swapfile.service ] && [ "$(systemctl is-enabled dphys-swapfile.service)" = "disabled" ]; then
     print_already
-  elif [ -f /lib/systemd/system/dphys-swapfile.service ] && [ "$(systemctl status dphys-swapfile.service | grep 'disabled')" = "" ]; then
+  elif [ -f /lib/systemd/system/dphys-swapfile.service ] && [ "$(systemctl is-enabled dphys-swapfile.service)" != "disabled" ]; then
     systemctl disable dphys-swapfile.service >/dev/null 2>&1 && \
       systemctl stop dphys-swapfile.service >/dev/null 2>&1 &
     bg_pid=$!
