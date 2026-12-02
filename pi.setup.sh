@@ -401,6 +401,7 @@ disable_password_login() {
     print_already
   else
     echo -e "PasswordAuthentication no\nMatch address 192.168.88.0/24\n    PasswordAuthentication yes" >> /etc/ssh/sshd_config && \
+      sshd -t 2> /dev/null && \
       systemctl restart ssh.service &
     bg_pid=$!
     show_progress $bg_pid
