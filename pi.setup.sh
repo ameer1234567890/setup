@@ -416,7 +416,9 @@ setup_passwordless_sudo() {
   if [ -f /etc/sudoers.d/010_pi-nopasswd ]; then
     print_already
   else
-    echo "pi ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers.d/010_pi-nopasswd &
+    echo "pi ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers.d/010_pi-nopasswd && \
+      chmod 0440 /etc/sudoers.d/010_pi-nopasswd && \
+      visudo -cf /etc/sudoers.d/010_pi-nopasswd > /dev/null 2&>1 &
     bg_pid=$!
     show_progress $bg_pid
     wait $bg_pid
