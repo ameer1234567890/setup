@@ -239,10 +239,10 @@ setup_timezone() {
 
 notify_on_startup() {
   printf "   \e[34m•\e[0m Setting up notification on startup... "
-  if [ -f /lib/systemd/system/notifyonstartup.service ]; then
+  if [ -f /etc/systemd/system/notifyonstartup.service ]; then
     print_already
   else
-    echo -e "[Unit]\nDescription=Notify on system startup\nWants=network-online.target\nAfter=network-online.target\n\n[Service]\nType=oneshot\nUser=pi\nExecStart=/usr/bin/curl -X POST -H 'Content-Type: application/json' -d '{\"chat_id\": \"$TELEGRAM_CHATID\", \"text\": \""$(echo $HOSTNAME | cut -d . -f 1 | tr '[:lower:]' '[:upper:]')" rebooted\", \"disable_notification\": true}' 'https://api.telegram.org/bot"$TELEGRAM_BOT_TOKEN"/sendMessage'\nExecStartPost=/usr/bin/sudo mount -a\nRemainAfterExit=yes\n\n[Install]\nWantedBy=multi-user.target" > /lib/systemd/system/notifyonstartup.service && \
+    echo -e "[Unit]\nDescription=Notify on system startup\nWants=network-online.target\nAfter=network-online.target\n\n[Service]\nType=oneshot\nUser=pi\nExecStart=/usr/bin/curl --retry 5 --retry-delay 5 --retry-all-errors -X POST -H 'Content-Type: application/json' -d '{\"chat_id\": \"$TELEGRAM_CHATID\", \"text\": \""$(echo $HOSTNAME | cut -d . -f 1 | tr '[:lower:]' '[:upper:]')" rebooted\", \"disable_notification\": true}' 'https://api.telegram.org/bot"$TELEGRAM_BOT_TOKEN"/sendMessage'\nExecStartPost=/usr/bin/sudo mount -a\nRemainAfterExit=yes\n\n[Install]\nWantedBy=multi-user.target" > /etc/systemd/system/notifyonstartup.service && \
       systemctl enable notifyonstartup.service >/dev/null 2>&1 && \
       systemctl start notifyonstartup.service >/dev/null 2>&1 &
     bg_pid=$!
