@@ -279,7 +279,7 @@ setup_ssh_keyfile() {
     chown pi:pi /home/pi/.ssh
     touch /home/pi/.ssh/authorized_keys
     chown pi:pi /home/pi/.ssh/authorized_keys
-    echo $SSH_PUBLIC_KEY > /home/pi/.ssh/authorized_keys 2>/dev/null
+    echo $SSH_PUBLIC_KEY >> /home/pi/.ssh/authorized_keys 2>/dev/null
     assert_status
   fi
 }
