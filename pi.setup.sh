@@ -153,7 +153,7 @@ show_progress() {
   bg_pid=$1
   progress_state=0
   printf "  ⠋\b\b\b"
-  while [ "$(ps | awk '{print $1}' | grep "$^bg_pid$")" != "" ]; do
+  while [ "$(ps | awk '{print $1}' | grep -F "$bg_pid")" != "" ]; do
     case $progress_state in
       0 ) printf "  ⠙\b\b\b" ;;
       1 ) printf "  ⠹\b\b\b" ;;
