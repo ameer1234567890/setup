@@ -724,7 +724,9 @@ setup_aria2_webui() {
     print_already
   else
     lighttpd_restart_required=true
-    cat /mnt/$USB_DATA_DEVICE/cert/guava.pem /mnt/$USB_DATA_DEVICE/cert/guava.key > /etc/lighttpd/server.pem &
+    cat /mnt/$USB_DATA_DEVICE/docker/tls/guava.crt /mnt/$USB_DATA_DEVICE/docker/tls/guava.key > /etc/lighttpd/server.pem && \
+      chmod 600 /etc/lighttpd/server.pem && \
+      chown www-data /etc/lighttpd/server.pem &
     bg_pid=$!
     show_progress $bg_pid
     wait $bg_pid
