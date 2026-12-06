@@ -243,6 +243,7 @@ notify_on_startup() {
     print_already
   else
     echo -e "[Unit]\nDescription=Notify on system startup\nWants=network-online.target\nAfter=network-online.target\n\n[Service]\nType=oneshot\nUser=pi\nExecStart=/usr/bin/curl --retry 5 --retry-delay 5 --retry-all-errors -X POST -H 'Content-Type: application/json' -d '{\"chat_id\": \"$TELEGRAM_CHATID\", \"text\": \""$(echo $HOSTNAME | cut -d . -f 1 | tr '[:lower:]' '[:upper:]')" rebooted\", \"disable_notification\": true}' 'https://api.telegram.org/bot"$TELEGRAM_BOT_TOKEN"/sendMessage'\nExecStartPost=+/usr/bin/mount -a\nRemainAfterExit=yes\n\n[Install]\nWantedBy=multi-user.target" > /etc/systemd/system/notifyonstartup.service && \
+      chmod 600 /etc/systemd/system/notifyonstartup.service && \
       systemctl enable notifyonstartup.service >/dev/null 2>&1 && \
       systemctl start notifyonstartup.service >/dev/null 2>&1 &
     bg_pid=$!
@@ -678,7 +679,6 @@ setup_aria2() {
     print_already
   else
     echo -e "[Unit]\nDescription=a lightweight multi-protocol & multi-source command-line download utility\nConditionPathExists=/mnt/$USB_DATA_DEVICE/.data/aria2/aria2.conf\nConditionFileIsExecutable=/usr/bin/aria2c\nAfter=network-online.target mnt-$USB_DATA_DEVICE.mount\nDocumentation=man:aria2c(1)\n\n[Service]\nType=forking\nUser=pi\nExecStart=/usr/bin/aria2c --conf-path=/mnt/$USB_DATA_DEVICE/.data/aria2/aria2.conf\nRestart=always\nRestartSec=1\n\n[Install]\nWantedBy=multi-user.target" > /etc/systemd/system/aria2.service && \
-      chmod 600 /etc/systemd/system/aria2.service && \
       systemctl enable aria2.service >/dev/null 2>&1 && \
       systemctl start aria2.service >/dev/null 2>&1 &
     bg_pid=$!
