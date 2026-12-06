@@ -281,6 +281,9 @@ setup_ssh_keyfile() {
       echo $SSH_PUBLIC_KEY >> /home/pi/.ssh/authorized_keys 2>/dev/null && \
       chown pi:pi /home/pi/.ssh/authorized_keys && \
       chmod 600 /home/pi/.ssh/authorized_keys &
+    bg_pid=$!
+    show_progress $bg_pid
+    wait $bg_pid
     assert_status
   fi
 }
